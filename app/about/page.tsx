@@ -350,13 +350,13 @@ export default async function About() {
 
                   <div className="mt-auto flex items-center gap-3 border-t border-border pt-4">
                     {study.logo ? (
-                      <div className="relative h-9 w-9 shrink-0">
+                      <div className="relative h-10 w-14 shrink-0 overflow-hidden rounded-md bg-white p-1.5 ring-1 ring-black/5">
                         <Image
                           src={study.logo}
                           alt=""
                           fill
-                          sizes="36px"
-                          className="object-contain"
+                          sizes="56px"
+                          className="object-contain p-1.5"
                         />
                       </div>
                     ) : (
