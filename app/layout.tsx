@@ -70,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     icons: {
       icon: [
-        // { url: "/favicon.ico" },
+        { url: "/favicon.ico" },
         { url: "/taf-favicon-48.png", sizes: "48x48", type: "image/png" },
         { url: "/taf-favicon-96.png", sizes: "96x96", type: "image/png" },
       ],
