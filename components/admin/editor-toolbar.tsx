@@ -1,8 +1,15 @@
 "use client";
 
-import { type Editor } from "@tiptap/react";
+import { type Editor, useEditorState } from "@tiptap/react";
 import { Toggle } from "@/components/ui/toggle";
 import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import {
   Bold,
   Italic,
@@ -12,14 +19,13 @@ import {
   AlignRight,
   Link as LinkIcon,
   Image as ImageIcon,
-  Heading1,
-  Heading2,
   List,
   ListOrdered,
   Quote,
   Undo,
   Redo,
   Loader2,
+  ChevronDown,
   Table as TableIcon,
   BetweenHorizontalEnd,
   BetweenVerticalEnd,
@@ -27,18 +33,89 @@ import {
   TableCellsSplit,
   Trash2,
 } from "lucide-react";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { uploadImageAction } from "@/app/admin/posts/upload-image-action";
-import { cn } from "@/lib/utils";
 
 const toggleClass =
   "data-[state=on]:bg-primary data-[state=on]:text-white hover:bg-primary hover:text-white";
+const destructiveClass =
+  "data-[state=on]:bg-destructive hover:bg-destructive hover:text-white";
+
+const HEADING_LEVELS = [1, 2, 3, 4] as const;
+const ALIGNMENTS = ["left", "center", "right"] as const;
+const headingClasses: Record<(typeof HEADING_LEVELS)[number], string> = {
+  1: "text-2xl font-bold",
+  2: "text-xl font-bold",
+  3: "text-lg font-semibold",
+  4: "text-base font-semibold",
+};
+
+function ToolbarToggle({
+  pressed = false,
+  onPress,
+  title,
+  disabled,
+  destructive,
+  children,
+}: {
+  pressed?: boolean;
+  onPress: () => void;
+  title: string;
+  disabled?: boolean;
+  destructive?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <Toggle
+      size="sm"
+      type="button"
+      className={destructive ? destructiveClass : toggleClass}
+      pressed={pressed}
+      onPressedChange={onPress}
+      // keep the editor selection when clicking toolbar buttons
+      onMouseDown={(e) => e.preventDefault()}
+      disabled={disabled}
+      title={title}
+      aria-label={title}
+    >
+      {children}
+    </Toggle>
+  );
+}
 
 export function EditorToolbar({ editor }: { editor: Editor | null }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isUploading, setIsUploading] = useState(false);
 
-  if (!editor) return null;
+  // Re-computed on every selection/content change, re-renders only if a value changed
+  const state = useEditorState({
+    editor,
+    selector: ({ editor: e }) => {
+      if (!e) return null;
+      return {
+        bold: e.isActive("bold"),
+        italic: e.isActive("italic"),
+        strike: e.isActive("strike"),
+        link: e.isActive("link"),
+        bulletList: e.isActive("bulletList"),
+        orderedList: e.isActive("orderedList"),
+        blockquote: e.isActive("blockquote"),
+        headingLevel:
+          HEADING_LEVELS.find((level) => e.isActive("heading", { level })) ??
+          null,
+        // "left" is the default, so it is often not explicitly set
+        alignment:
+          ALIGNMENTS.find((a) => e.isActive({ textAlign: a })) ?? "left",
+        inTable: e.isActive("table"),
+        canMerge: e.can().mergeCells(),
+        canSplit: e.can().splitCell(),
+        canUndo: e.can().undo(),
+        canRedo: e.can().redo(),
+      };
+    },
+  });
+
+  if (!editor || !state) return null;
 
   function setLink() {
     const previousUrl = editor?.getAttributes("link").href;
@@ -78,131 +155,131 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-1 border-b bg-muted/30 p-2">
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("bold")}
-        onPressedChange={() => editor.chain().focus().toggleBold().run()}
+    <div className="sticky top-0 z-20 flex flex-wrap items-center gap-1 rounded-t-md border-b bg-muted p-2">
+      {/* Block type */}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="h-8 w-[118px] justify-between gap-1 px-2 text-xs"
+            onMouseDown={(e) => e.preventDefault()}
+          >
+            {state.headingLevel ? `Heading ${state.headingLevel}` : "Paragraph"}
+            <ChevronDown className="h-3.5 w-3.5" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent
+          align="start"
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            editor.commands.focus();
+          }}
+        >
+          <DropdownMenuItem
+            onSelect={() => editor.chain().focus().setParagraph().run()}
+          >
+            Paragraph
+          </DropdownMenuItem>
+          {HEADING_LEVELS.map((level) => (
+            <DropdownMenuItem
+              key={level}
+              className={headingClasses[level]}
+              onSelect={() =>
+                editor.chain().focus().toggleHeading({ level }).run()
+              }
+            >
+              Heading {level}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <Separator orientation="vertical" className="mx-1 h-6" />
+
+      {/* Marks */}
+      <ToolbarToggle
+        title="Bold"
+        pressed={state.bold}
+        onPress={() => editor.chain().focus().toggleBold().run()}
       >
         <Bold className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("italic")}
-        onPressedChange={() => editor.chain().focus().toggleItalic().run()}
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Italic"
+        pressed={state.italic}
+        onPress={() => editor.chain().focus().toggleItalic().run()}
       >
         <Italic className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("strike")}
-        onPressedChange={() => editor.chain().focus().toggleStrike().run()}
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Strikethrough"
+        pressed={state.strike}
+        onPress={() => editor.chain().focus().toggleStrike().run()}
       >
         <Strikethrough className="h-4 w-4" />
-      </Toggle>
+      </ToolbarToggle>
 
       <Separator orientation="vertical" className="mx-1 h-6" />
 
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("heading", { level: 1 })}
-        onPressedChange={() =>
-          editor.chain().focus().toggleHeading({ level: 1 }).run()
-        }
-      >
-        <Heading1 className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("heading", { level: 2 })}
-        onPressedChange={() =>
-          editor.chain().focus().toggleHeading({ level: 2 }).run()
-        }
-      >
-        <Heading2 className="h-4 w-4" />
-      </Toggle>
-
-      <Separator orientation="vertical" className="mx-1 h-6" />
-
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive({ textAlign: "left" })}
-        onPressedChange={() =>
-          editor.chain().focus().setTextAlign("left").run()
-        }
+      {/* Alignment */}
+      <ToolbarToggle
+        title="Align left"
+        pressed={state.alignment === "left"}
+        onPress={() => editor.chain().focus().setTextAlign("left").run()}
       >
         <AlignLeft className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive({ textAlign: "center" })}
-        onPressedChange={() =>
-          editor.chain().focus().setTextAlign("center").run()
-        }
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Align center"
+        pressed={state.alignment === "center"}
+        onPress={() => editor.chain().focus().setTextAlign("center").run()}
       >
         <AlignCenter className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive({ textAlign: "right" })}
-        onPressedChange={() =>
-          editor.chain().focus().setTextAlign("right").run()
-        }
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Align right"
+        pressed={state.alignment === "right"}
+        onPress={() => editor.chain().focus().setTextAlign("right").run()}
       >
         <AlignRight className="h-4 w-4" />
-      </Toggle>
+      </ToolbarToggle>
 
       <Separator orientation="vertical" className="mx-1 h-6" />
 
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("bulletList")}
-        onPressedChange={() => editor.chain().focus().toggleBulletList().run()}
+      {/* Lists & quote */}
+      <ToolbarToggle
+        title="Bullet list"
+        pressed={state.bulletList}
+        onPress={() => editor.chain().focus().toggleBulletList().run()}
       >
         <List className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("orderedList")}
-        onPressedChange={() => editor.chain().focus().toggleOrderedList().run()}
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Ordered list"
+        pressed={state.orderedList}
+        onPress={() => editor.chain().focus().toggleOrderedList().run()}
       >
         <ListOrdered className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("blockquote")}
-        onPressedChange={() => editor.chain().focus().toggleBlockquote().run()}
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Quote"
+        pressed={state.blockquote}
+        onPress={() => editor.chain().focus().toggleBlockquote().run()}
       >
         <Quote className="h-4 w-4" />
-      </Toggle>
+      </ToolbarToggle>
 
       <Separator orientation="vertical" className="mx-1 h-6" />
 
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("link")}
-        onPressedChange={setLink}
-      >
+      {/* Link & image */}
+      <ToolbarToggle title="Link" pressed={state.link} onPress={setLink}>
         <LinkIcon className="h-4 w-4" />
-      </Toggle>
-
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={false}
-        onPressedChange={() => fileInputRef.current?.click()}
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Image"
+        onPress={() => fileInputRef.current?.click()}
         disabled={isUploading}
       >
         {isUploading ? (
@@ -210,7 +287,7 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
         ) : (
           <ImageIcon className="h-4 w-4" />
         )}
-      </Toggle>
+      </ToolbarToggle>
       <input
         ref={fileInputRef}
         type="file"
@@ -221,113 +298,89 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
 
       <Separator orientation="vertical" className="mx-1 h-6" />
 
-      <Toggle
-        size="sm"
-        className={cn(toggleClass, "hover:bg-primary hover:text-white")}
-        pressed={false}
-        onPressedChange={() => editor.chain().focus().undo().run()}
-      >
-        <Undo className="h-4 w-4" />
-      </Toggle>
-      <Toggle
-        size="sm"
-        className={cn(toggleClass, "hover:bg-primary hover:text-white")}
-        pressed={false}
-        onPressedChange={() => editor.chain().focus().redo().run()}
-      >
-        <Redo className="h-4 w-4" />
-      </Toggle>
-
-      <Separator orientation="vertical" className="mx-1 h-6" />
-
-      <Toggle
-        size="sm"
-        className={toggleClass}
-        pressed={editor.isActive("table")}
-        onPressedChange={() =>
+      {/* Table */}
+      <ToolbarToggle
+        title="Insert table"
+        pressed={state.inTable}
+        disabled={state.inTable}
+        onPress={() =>
           editor
             .chain()
             .focus()
             .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
             .run()
         }
-        disabled={editor.isActive("table")}
-        title="Insert table"
       >
         <TableIcon className="h-4 w-4" />
-      </Toggle>
+      </ToolbarToggle>
 
-      {editor.isActive("table") && (
+      {state.inTable && (
         <>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          <ToolbarToggle
             title="Add row below"
-            onPressedChange={() => editor.chain().focus().addRowAfter().run()}
+            onPress={() => editor.chain().focus().addRowAfter().run()}
           >
             <BetweenHorizontalEnd className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Add column after"
-            onPressedChange={() =>
-              editor.chain().focus().addColumnAfter().run()
-            }
+            onPress={() => editor.chain().focus().addColumnAfter().run()}
           >
             <BetweenVerticalEnd className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Merge cells"
-            disabled={!editor.can().mergeCells()}
-            onPressedChange={() => editor.chain().focus().mergeCells().run()}
+            disabled={!state.canMerge}
+            onPress={() => editor.chain().focus().mergeCells().run()}
           >
             <TableCellsMerge className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Split cell"
-            disabled={!editor.can().splitCell()}
-            onPressedChange={() => editor.chain().focus().splitCell().run()}
+            disabled={!state.canSplit}
+            onPress={() => editor.chain().focus().splitCell().run()}
           >
             <TableCellsSplit className="h-4 w-4" />
-          </Toggle>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Delete row"
-            onPressedChange={() => editor.chain().focus().deleteRow().run()}
+            onPress={() => editor.chain().focus().deleteRow().run()}
           >
             <span className="text-xs font-medium">−R</span>
-          </Toggle>
-          <Toggle
-            size="sm"
-            className={toggleClass}
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Delete column"
-            onPressedChange={() => editor.chain().focus().deleteColumn().run()}
+            onPress={() => editor.chain().focus().deleteColumn().run()}
           >
             <span className="text-xs font-medium">−C</span>
-          </Toggle>
-          <Toggle
-            size="sm"
-            className="data-[state=on]:bg-destructive hover:bg-destructive hover:text-white"
-            pressed={false}
+          </ToolbarToggle>
+          <ToolbarToggle
             title="Delete table"
-            onPressedChange={() => editor.chain().focus().deleteTable().run()}
+            destructive
+            onPress={() => editor.chain().focus().deleteTable().run()}
           >
             <Trash2 className="h-4 w-4" />
-          </Toggle>
+          </ToolbarToggle>
         </>
       )}
+
+      <Separator orientation="vertical" className="mx-1 h-6" />
+
+      {/* History */}
+      <ToolbarToggle
+        title="Undo"
+        disabled={!state.canUndo}
+        onPress={() => editor.chain().focus().undo().run()}
+      >
+        <Undo className="h-4 w-4" />
+      </ToolbarToggle>
+      <ToolbarToggle
+        title="Redo"
+        disabled={!state.canRedo}
+        onPress={() => editor.chain().focus().redo().run()}
+      >
+        <Redo className="h-4 w-4" />
+      </ToolbarToggle>
     </div>
   );
 }

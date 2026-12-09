@@ -13,6 +13,7 @@ import { Table } from "@tiptap/extension-table";
 import TableRow from "@tiptap/extension-table-row";
 import TableHeader from "@tiptap/extension-table-header";
 import TableCell from "@tiptap/extension-table-cell";
+import ListItem from "@tiptap/extension-list-item";
 
 export function RichTextEditor({
   content,
@@ -27,7 +28,13 @@ export function RichTextEditor({
   const editor = useEditor({
     immediatelyRender: false,
     extensions: [
-      StarterKit,
+      StarterKit.configure({
+        listItem: false,
+        heading: { levels: [1, 2, 3, 4] },
+      }),
+      ListItem.extend({
+        content: "block+",
+      }),
       Image.configure({
         HTMLAttributes: { class: "rounded-md max-w-full h-auto" },
       }),
@@ -35,7 +42,7 @@ export function RichTextEditor({
         openOnClick: false,
         HTMLAttributes: { class: "text-primary underline underline-offset-4" },
       }),
-      TextAlign.configure({ types: ["heading", "paragraph"] }),
+      TextAlign.configure({ types: ["heading", "paragraph", "listItem"] }),
       Placeholder.configure({
         placeholder: t("richTextPlaceholder"),
       }),
@@ -50,6 +57,8 @@ export function RichTextEditor({
     content,
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
     editorProps: {
+      scrollThreshold: { top: 80, bottom: 40, left: 0, right: 0 },
+      scrollMargin: { top: 80, bottom: 40, left: 0, right: 0 },
       attributes: {
         class: cn(
           "prose prose-sm sm:prose-base dark:prose-invert max-w-none focus:outline-none min-h-[300px] px-4 py-3",

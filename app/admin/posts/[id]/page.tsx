@@ -26,11 +26,15 @@ export default async function PostDetailPage({
 
   if (!post) notFound();
 
-  const translations = LOCALES.map((l) => ({
-    ...l,
-    t: post.post_translations.find((t: any) => t.locale === l.code),
+  const translations = LOCALES.map((locale) => ({
+    ...locale,
+    translation: post.post_translations.find(
+      (item: any) => item.locale === locale.code,
+    ),
   }));
-  const defaultTab = translations.find((x) => x.t)?.code ?? LOCALES[0].code;
+
+  const defaultTab =
+    translations.find((item) => item.translation)?.code ?? LOCALES[0].code;
 
   return (
     <div className="flex max-w-4xl flex-col gap-6">
@@ -80,22 +84,29 @@ export default async function PostDetailPage({
               ))}
             </TabsList>
 
-            {translations.map(({ code, label, t }) => (
+            {translations.map(({ code, label, translation }) => (
               <TabsContent
                 key={code}
                 value={code}
                 className="flex flex-col gap-4 pt-4"
               >
-                {t ? (
+                {translation ? (
                   <>
-                    <h2 className="text-xl font-semibold">{t.title}</h2>
+                    <h2 className="text-xl font-semibold">
+                      {translation.title}
+                    </h2>
+
                     <p className="text-sm text-muted-foreground">
-                      {t.author} · /{t.slug}
+                      {translation.author} · /{translation.slug}
                     </p>
-                    {t.excerpt && <p className="italic">{t.excerpt}</p>}
+
+                    {translation.excerpt && (
+                      <p className="italic">{translation.excerpt}</p>
+                    )}
+
                     <div
                       className="prose max-w-none"
-                      dangerouslySetInnerHTML={{ __html: t.content }}
+                      dangerouslySetInnerHTML={{ __html: translation.content }}
                     />
                   </>
                 ) : (
