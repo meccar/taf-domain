@@ -20,6 +20,12 @@ import {
   Undo,
   Redo,
   Loader2,
+  Table as TableIcon,
+  BetweenHorizontalEnd,
+  BetweenVerticalEnd,
+  TableCellsMerge,
+  TableCellsSplit,
+  Trash2,
 } from "lucide-react";
 import { useRef, useState } from "react";
 import { uploadImageAction } from "@/app/admin/posts/upload-image-action";
@@ -231,6 +237,97 @@ export function EditorToolbar({ editor }: { editor: Editor | null }) {
       >
         <Redo className="h-4 w-4" />
       </Toggle>
+
+      <Separator orientation="vertical" className="mx-1 h-6" />
+
+      <Toggle
+        size="sm"
+        className={toggleClass}
+        pressed={editor.isActive("table")}
+        onPressedChange={() =>
+          editor
+            .chain()
+            .focus()
+            .insertTable({ rows: 3, cols: 3, withHeaderRow: true })
+            .run()
+        }
+        disabled={editor.isActive("table")}
+        title="Insert table"
+      >
+        <TableIcon className="h-4 w-4" />
+      </Toggle>
+
+      {editor.isActive("table") && (
+        <>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Add row below"
+            onPressedChange={() => editor.chain().focus().addRowAfter().run()}
+          >
+            <BetweenHorizontalEnd className="h-4 w-4" />
+          </Toggle>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Add column after"
+            onPressedChange={() =>
+              editor.chain().focus().addColumnAfter().run()
+            }
+          >
+            <BetweenVerticalEnd className="h-4 w-4" />
+          </Toggle>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Merge cells"
+            disabled={!editor.can().mergeCells()}
+            onPressedChange={() => editor.chain().focus().mergeCells().run()}
+          >
+            <TableCellsMerge className="h-4 w-4" />
+          </Toggle>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Split cell"
+            disabled={!editor.can().splitCell()}
+            onPressedChange={() => editor.chain().focus().splitCell().run()}
+          >
+            <TableCellsSplit className="h-4 w-4" />
+          </Toggle>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Delete row"
+            onPressedChange={() => editor.chain().focus().deleteRow().run()}
+          >
+            <span className="text-xs font-medium">−R</span>
+          </Toggle>
+          <Toggle
+            size="sm"
+            className={toggleClass}
+            pressed={false}
+            title="Delete column"
+            onPressedChange={() => editor.chain().focus().deleteColumn().run()}
+          >
+            <span className="text-xs font-medium">−C</span>
+          </Toggle>
+          <Toggle
+            size="sm"
+            className="data-[state=on]:bg-destructive hover:bg-destructive hover:text-white"
+            pressed={false}
+            title="Delete table"
+            onPressedChange={() => editor.chain().focus().deleteTable().run()}
+          >
+            <Trash2 className="h-4 w-4" />
+          </Toggle>
+        </>
+      )}
     </div>
   );
 }

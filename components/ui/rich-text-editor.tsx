@@ -9,6 +9,10 @@ import Placeholder from "@tiptap/extension-placeholder";
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import { EditorToolbar } from "../admin/editor-toolbar";
+import { Table } from "@tiptap/extension-table";
+import TableRow from "@tiptap/extension-table-row";
+import TableHeader from "@tiptap/extension-table-header";
+import TableCell from "@tiptap/extension-table-cell";
 
 export function RichTextEditor({
   content,
@@ -35,6 +39,13 @@ export function RichTextEditor({
       Placeholder.configure({
         placeholder: t("richTextPlaceholder"),
       }),
+      Table.configure({
+        resizable: true,
+        HTMLAttributes: { class: "tiptap-table" },
+      }),
+      TableRow,
+      TableHeader,
+      TableCell,
     ],
     content,
     onUpdate: ({ editor }) => onChange(editor.getHTML()),
