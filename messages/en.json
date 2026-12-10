@@ -56,7 +56,7 @@
   "Metadata": {
     "siteName": "TAF Viet",
     "companyName": "TAF VIET CO., LTD",
-    "defaultTitle": "TAF Viet | Accounting, Tax Filing & Financial Advisory in Vietnam",
+    "defaultTitle": "TAF Viet | Accounting, Tax Filing, Financial Advisory and Law in Vietnam",
     "titleTemplate": "%s | TAF Viet",
     "defaultDescription": "TAF Viet provides accounting, tax filing, payroll and financial advisory for businesses in Vietnam. Based in Hanoi, from 3,500,000 VND.",
     "companyDescription": "Accounting, tax filing, payroll and financial consulting services in Vietnam.",
@@ -1626,7 +1626,7 @@
     },
     "personal": {
       "eyebrow": "Personal & small business",
-      "title": "Tax, bookkeeping, and compliance support for individuals and growing side businesses",
+      "title": "Tax, bookkeeping, and compliance support for individuals and freelancers",
       "description": "TAF Viet helps freelancers, sole proprietors, and small business owners manage taxes, records, and day-to-day compliance with practical support.",
       "audiencesTitle": "Who this service is for",
       "metaTitle": "Personal Income Tax & Freelancer Tax Support",

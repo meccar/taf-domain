@@ -129,16 +129,20 @@ export function AudienceSection({
         title={title}
         description={description}
       />
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map(({ icon: Icon, title, description }) => (
-          <Card key={title} className="border-none bg-muted/30">
-            <CardHeader className="gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
-                <Icon className="h-5 w-5 text-primary" />
-              </div>
-              <CardTitle className="text-base">{title}</CardTitle>
-              <CardDescription>{description}</CardDescription>
+      <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ title, description }) => (
+          <Card
+            key={title}
+            className="row-span-2 grid grid-rows-subgrid gap-0 border border-border/70 bg-muted/30"
+          >
+            <CardHeader className="gap-3 border-b border-border/70">
+              <CardTitle className="text-lg leading-snug">{title}</CardTitle>
             </CardHeader>
+            <CardContent className="space-y-4 pt-6">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {description}
+              </p>
+            </CardContent>
           </Card>
         ))}
       </div>
@@ -225,19 +229,16 @@ export function SolutionsSection({
         title={title}
         description={description}
       />
-      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {items.map(({ icon: Icon, title, description }) => (
+      <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map(({ title, description }) => (
           <Card
             key={title}
-            className="h-full border border-border/70 bg-muted/30"
+            className="row-span-2 grid grid-rows-subgrid gap-0 border border-border/70 bg-muted/30"
           >
-            <CardHeader className="gap-4">
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
-                <Icon className="h-5 w-5 text-primary" />
-              </div>
-              <CardTitle className="text-base">{title}</CardTitle>
+            <CardHeader className="gap-3 border-b border-border/70">
+              <CardTitle className="text-lg leading-snug">{title}</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-4">
+            <CardContent className="space-y-4 pt-6">
               <p className="text-sm leading-relaxed text-muted-foreground">
                 {description}
               </p>
