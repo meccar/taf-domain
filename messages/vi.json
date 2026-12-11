@@ -57,8 +57,10 @@
     "siteName": "TAF Việt",
     "companyName": "CÔNG TY TNHH ĐẠI LÝ THUẾ TAF VIỆT",
     "defaultTitle": "Đại Lý Thuế TAF Việt | Dịch vụ kế toán, Thuế, Tư vấn tài chính và Luật",
-    "titleTemplate": "%s | TAF Việt",
     "defaultDescription": "TAF Việt cung cấp dịch vụ kế toán, kê khai thuế, tính lương và tư vấn tài chính cho doanh nghiệp tại Việt Nam.",
+    "metaTitle": "Đại lý thuế TAF Việt | Kế toán, thuế và tư vấn tài chính",
+    "metaDescription": "TAF Việt cung cấp dịch vụ kế toán, kê khai thuế, tính lương và tư vấn tài chính cho doanh nghiệp tại Việt Nam.",
+    "titleTemplate": "%s | TAF Việt",
     "companyDescription": "Dịch vụ kế toán, kê khai thuế và tư vấn tài chính tại Việt Nam.",
     "keywords": [
       "TAF Việt",
@@ -1318,7 +1320,7 @@
           "description": "TAF Việt thu thập sổ sách, hóa đơn, chứng từ và đánh giá tình trạng thuế hiện tại của doanh nghiệp."
         },
         {
-          "title": "Rà soát & đối chiếu số liệu",
+          "title": "Rà sot & đối chiếu số liệu",
           "description": "Kiểm tra tính khớp đúng giữa sổ sách kế toán và các tờ khai đã nộp trước đó."
         },
         {
@@ -2386,7 +2388,7 @@
           "description": "Đánh giá số liệu và tình hình vận hành để hiểu quyết định nào thực sự khả thi."
         },
         {
-          "title": "Sẵn sàng MvàA / gọi vốn",
+          "title": "Sẵn sàng M&A / gọi vốn",
           "description": "Chuẩn bị hồ sơ, cấu trúc và dữ liệu trước khi đối thoại với nhà đầu tư hoặc đối tác."
         },
         {
@@ -2493,7 +2495,7 @@
         }
       },
       "household": {
-        "title": "Dịch vụ hộ kinh doanh và Người bán hàng online",
+        "title": "Dịch vụ hộ kinh doanh & người bán online",
         "description": "Hỗ trợ kế toán thực tế, đối soát doanh thu và tuân thủ thuế cho hộ kinh doanh và người bán online.",
         "items": {
           "household-accounting": { "title": "Dịch vụ kế toán hộ kinh doanh" },
@@ -2570,5 +2572,13 @@
     "ctaDescription": "Để lại thông tin để TAF Việt gợi ý dịch vụ phù hợp với mô hình hoạt động, quy mô và mục tiêu của bạn.",
     "contactFormTitle": "Yêu cầu tư vấn dịch vụ",
     "source": "services-overview"
+  },
+  "AuthError": {
+    "title": "Không thể xác thực",
+    "description": "Đã xảy ra lỗi trong quá trình xác thực tài khoản.",
+    "unknownError": "Đã xảy ra lỗi không xác định.",
+    "loadingError": "Đang tải thông tin lỗi...",
+    "errorCode": "Mã lỗi: {code}",
+    "backToLogin": "Quay lại đăng nhập"
   }
 }

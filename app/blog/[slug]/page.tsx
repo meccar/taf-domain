@@ -14,7 +14,7 @@ import { Separator } from "@/components/ui/separator";
 import { NewsletterForm } from "@/components/newsletter-form";
 import { BlogCard } from "@/components/blog-card";
 import { getPublishedPosts, getPostBySlug } from "@/lib/blog";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -33,33 +33,49 @@ export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const t = await getTranslations("BlogPostPage");
+  const locale = await getLocale();
   const { slug } = await params;
-  const post = await getPostBySlug(decodeURIComponent(slug));
+  const post = await getPostBySlug(decodeURIComponent(slug), locale);
 
   if (!post) {
-    return { title: t("metadataNotFound") };
+    return {
+      title: t("metadataNotFound"),
+      robots: { index: false, follow: false },
+    };
   }
+
+  const path = `/blog/${post.slug}`;
 
   return {
     title: `${post.title} | TAF Việt`,
     description: post.excerpt,
+    alternates: { canonical: path },
     openGraph: {
       title: post.title,
       description: post.excerpt,
+      url: path,
       type: "article",
       authors: [post.author],
+      images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.excerpt,
+      images: ["/og-default.png"],
     },
   };
 }
 
 export default async function BlogPostPage({ params }: PageProps) {
   const t = await getTranslations("BlogPostPage");
+  const locale = await getLocale();
   const { slug } = await params;
-  const post = await getPostBySlug(decodeURIComponent(slug));
+  const post = await getPostBySlug(decodeURIComponent(slug), locale);
 
   if (!post) notFound();
 
-  const all = await getPublishedPosts();
+  const all = await getPublishedPosts(locale);
   const related = all
     .filter((p) => p.category === post.category && p.slug !== post.slug)
     .slice(0, 2);

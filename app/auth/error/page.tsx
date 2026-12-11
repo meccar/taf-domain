@@ -4,6 +4,14 @@ import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthError",
+  path: "/auth/error",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 async function ErrorContent({
   searchParams,

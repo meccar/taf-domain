@@ -1,4 +1,12 @@
 import { UpdatePasswordForm } from "@/components/update-password-form";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthForms.updatePassword",
+  path: "/auth/update-password",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 export default function Page() {
   return (

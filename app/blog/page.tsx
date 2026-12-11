@@ -16,14 +16,16 @@ import { cn } from "@/lib/utils";
 import { FileQuestion } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getTranslations } from "next-intl/server";
+import { definePage } from "@/lib/define-page";
 
-export async function generateMetadata() {
-  const t = await getTranslations("BlogPage");
-  return {
-    title: t("metadataTitle"),
-    description: t("metadataDescription"),
-  };
-}
+const NS = "BlogPage";
+
+const page = definePage({
+  ns: NS,
+  path: "/blog",
+  type: "CollectionPage",
+});
+export const generateMetadata = page.generateMetadata;
 
 const PAGE_SIZE = 6;
 
@@ -35,29 +37,32 @@ export default async function Blog({
   const t = await getTranslations("BlogPage");
 
   return (
-    <main className="w-full">
-      {/* Hero — fully static, renders instantly */}
-      <div className="bg-muted/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center flex flex-col items-center gap-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.06em] text-royal-blue">
-            {t("badge")}
-          </p>
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
-            {t("title")}
-          </h1>
-          <p className="max-w-2xl text-base text-muted-foreground leading-relaxed">
-            {t("description")}
-          </p>
+    <>
+      <page.PageJsonLd />
+      <main className="w-full">
+        {/* Hero — fully static, renders instantly */}
+        <div className="bg-muted/30">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center flex flex-col items-center gap-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.06em] text-royal-blue">
+              {t("badge")}
+            </p>
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
+              {t("title")}
+            </h1>
+            <p className="max-w-2xl text-base text-muted-foreground leading-relaxed">
+              {t("description")}
+            </p>
+          </div>
         </div>
-      </div>
 
-      <Separator />
+        <Separator />
 
-      {/* Everything depending on searchParams + DB data lives here, streamed in */}
-      <Suspense fallback={<BlogSkeleton />}>
-        <BlogContent searchParamsPromise={searchParams} />
-      </Suspense>
-    </main>
+        {/* Everything depending on searchParams + DB data lives here, streamed in */}
+        <Suspense fallback={<BlogSkeleton />}>
+          <BlogContent searchParamsPromise={searchParams} />
+        </Suspense>
+      </main>
+    </>
   );
 }
 

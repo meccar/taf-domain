@@ -9,6 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthForms.accessDenied",
+  path: "/protected",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 export default async function Page() {
   const t = await getTranslations("AuthForms.accessDenied");

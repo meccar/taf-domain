@@ -1,4 +1,12 @@
 import { SignUpForm } from "@/components/sign-up-form";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthForms.signup",
+  path: "/auth/sign-up",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 export default function Page() {
   return (

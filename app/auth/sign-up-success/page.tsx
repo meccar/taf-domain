@@ -9,6 +9,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthForms.signupSuccess",
+  path: "/auth/sign-up-success",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 export default async function Page() {
   const t = await getTranslations("AuthForms.signupSuccess");

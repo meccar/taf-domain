@@ -1,4 +1,12 @@
 import { ForgotPasswordForm } from "@/components/forgot-password-form";
+import { definePage } from "@/lib/define-page";
+
+const page = definePage({
+  ns: "AuthForms.forgotPassword",
+  path: "/auth/forgot-password",
+  noindex: true,
+});
+export const generateMetadata = page.generateMetadata;
 
 export default function Page() {
   return (

@@ -57,8 +57,10 @@
     "siteName": "TAF Viet",
     "companyName": "TAF VIET CO., LTD",
     "defaultTitle": "TAF Viet | Accounting, Tax Filing, Financial Advisory and Law in Vietnam",
+    "defaultDescription": "TAF Viet provides accounting, tax filing, payroll and financial advisory for businesses in Vietnam.",
+    "metaTitle": "TAF Viet | Accounting, Tax Filing and Financial Advisory",
+    "metaDescription": "TAF Viet provides accounting, tax filing, payroll and financial advisory for businesses in Vietnam.",
     "titleTemplate": "%s | TAF Viet",
-    "defaultDescription": "TAF Viet provides accounting, tax filing, payroll and financial advisory for businesses in Vietnam. Based in Hanoi, from 3,500,000 VND.",
     "companyDescription": "Accounting, tax filing, payroll and financial consulting services in Vietnam.",
     "keywords": [
       "TAF Viet",
@@ -216,7 +218,6 @@
   },
   "AuthForms": {
     "signupPrompt": "Don’t have an account?",
-    "signup": "Sign up",
     "signupSuccess": {
       "title": "Sign up successful",
       "description": "Please check your email to confirm your account.",
@@ -2490,5 +2491,13 @@
     "ctaDescription": "Share a few details and TAF Viet will recommend the service path that matches your model, size, and goals.",
     "contactFormTitle": "Request a services consultation",
     "source": "services-overview"
+  },
+  "AuthError": {
+    "title": "Authentication error",
+    "description": "An error occurred while authenticating your account.",
+    "unknownError": "An unknown error occurred.",
+    "loadingError": "Loading error details...",
+    "errorCode": "Error code: {code}",
+    "backToLogin": "Back to login"
   }
 }
