@@ -10,6 +10,7 @@ const page = definePage({
   ns: "Metadata",
   path: "/",
   type: "WebPage",
+  absoluteTitle: true,
 });
 export const generateMetadata = page.generateMetadata;
 

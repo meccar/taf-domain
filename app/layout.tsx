@@ -69,12 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     icons: {
-      icon: [
-        { url: "/taf-favicon-48.png", sizes: "48x48", type: "image/png" },
-        { url: "/taf-favicon-96.png", sizes: "96x96", type: "image/png" },
-        { url: "/taf-logo-512.png", sizes: "512x512", type: "image/png" },
-      ],
-      shortcut: "/taf-favicon-96.png",
+      icon: [{ url: "/favicon.ico", sizes: "96x96", type: "image/png" }],
+      shortcut: "/favicon.ico",
       apple: [
         { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
       ],

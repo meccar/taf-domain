@@ -63,6 +63,7 @@
     "titleTemplate": "%s | TAF Viet",
     "companyDescription": "Accounting, tax filing, payroll and financial consulting services in Vietnam.",
     "keywords": [
+      "CÔNG TY TNHH ĐẠI LÝ THUẾ TAF VIỆT",
       "TAF Viet",
       "accounting services Vietnam",
       "tax filing Vietnam",
@@ -582,6 +583,7 @@
   },
   "Hero": {
     "badge": "Licensed Corporate Tax & Statutory Audit Practice",
+    "legalName": "CÔNG TY TNHH ĐẠI LÝ THUẾ TAF VIỆT",
     "bannerAlt": "TAF Viet accounting and tax advisory team",
     "titleLineOne": "Institutional Tax Clarity",
     "titleLineTwo": "for Growing Enterprises",

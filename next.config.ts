@@ -46,6 +46,16 @@ const nextConfig: NextConfig = {
     },
   },
 
+  async redirects() {
+    return [
+      {
+        source: "/favicon.ico",
+        destination: "/taf-favicon-96.png",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

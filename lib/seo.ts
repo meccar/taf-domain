@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_URL
-    ? `https://${process.env.VERCEL_URL}`
-    : "https://taf.asia")
+  process.env.NEXT_PUBLIC_SITE_URL || "https://taf.asia"
 ).replace(/\/$/, "");
 
 export const ORG_ID = `${SITE_URL}/#organization`;
