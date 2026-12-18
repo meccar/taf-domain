@@ -11,11 +11,13 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SalaryCalculator } from "@/components/calculators/salary-calculator";
 import { TaxCalculatorTabs } from "@/components/tax-calculator-tabs";
+import { withSiteNameOnce } from "@/lib/seo";
 
 export async function generateMetadata() {
   const t = await getTranslations("CalculatorsPage");
+  const meta = await getTranslations("Metadata");
   return {
-    title: t("metadataTitle"),
+    title: withSiteNameOnce(t("metadataTitle"), meta("siteName")),
     description: t("metadataDescription"),
   };
 }

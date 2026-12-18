@@ -24,11 +24,13 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { NewsletterForm } from "@/components/newsletter-form";
+import { withSiteNameOnce } from "@/lib/seo";
 
 export async function generateMetadata() {
   const t = await getTranslations("ResourcesPage");
+  const meta = await getTranslations("Metadata");
   return {
-    title: t("metadataTitle"),
+    title: withSiteNameOnce(t("metadataTitle"), meta("siteName")),
     description: t("metadataDescription"),
   };
 }

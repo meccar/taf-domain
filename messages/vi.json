@@ -353,6 +353,7 @@
   "LegalPages": {
     "privacyPolicy": {
       "eyebrow": "Chính sách bảo mật",
+      "metaTitle": "Chính sách bảo mật | TAF Việt",
       "title": "Bảo vệ dữ liệu cá nhân theo tiêu chuẩn an toàn và minh bạch",
       "description": "TAF Việt cam kết xử lý dữ liệu cá nhân của khách hàng một cách minh bạch, hợp pháp và an toàn, phù hợp với quy định của pháp luật Việt Nam, đặc biệt là Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân.",
       "sections": [
@@ -381,6 +382,7 @@
     },
     "termsOfUse": {
       "eyebrow": "Điều khoản sử dụng",
+      "metaTitle": "Điều khoản sử dụng | TAF Việt",
       "title": "Các quy định về sử dụng website và dịch vụ tư vấn của TAF Việt",
       "description": "Những điều khoản dưới đây điều chỉnh việc truy cập, sử dụng và tương tác với website cũng như các dịch vụ của TAF Việt. Chúng tôi khuyến nghị khách hàng đọc kỹ để hiểu quyền, nghĩa vụ và trách nhiệm khi sử dụng website.",
       "sections": [

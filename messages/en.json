@@ -312,6 +312,7 @@
   "LegalPages": {
     "privacyPolicy": {
       "eyebrow": "Privacy policy",
+      "metaTitle": "Privacy Policy | TAF Viet",
       "title": "Protect personal data with secure, transparent handling",
       "description": "TAF Viet is committed to processing personal data lawfully, transparently, and securely in accordance with Vietnam’s personal data protection regulations, including Decree 13/2023/NĐ-CP.",
       "sections": [
@@ -340,6 +341,7 @@
     },
     "termsOfUse": {
       "eyebrow": "Terms of use",
+      "metaTitle": "Terms of Use | TAF Viet",
       "title": "Rules for using the website and advisory services of TAF Viet",
       "description": "The terms below govern access to and use of the TAF Viet website and its advisory services. We recommend reading them carefully to understand your rights, obligations, and responsibilities.",
       "sections": [

@@ -10,6 +10,12 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 const OG_LOCALE: Record<string, string> = { vi: "vi_VN", en: "en_US" };
 
+export function withSiteNameOnce(title: string, siteName: string) {
+  return title.toLocaleLowerCase().includes(siteName.toLocaleLowerCase())
+    ? { absolute: title }
+    : title;
+}
+
 export async function buildPageMetadata({
   namespace,
   path,
@@ -31,7 +37,12 @@ export async function buildPageMetadata({
 
   const title = t(pick(["metaTitle", "metadataTitle", "title", "heroTitle"])!);
   const description = t(
-    pick(["metaDescription", "metadataDescription", "description", "heroDescription"])!,
+    pick([
+      "metaDescription",
+      "metadataDescription",
+      "description",
+      "heroDescription",
+    ])!,
   );
 
   const ogImage = {
@@ -42,7 +53,9 @@ export async function buildPageMetadata({
   };
 
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: absoluteTitle
+      ? { absolute: title }
+      : withSiteNameOnce(title, meta("siteName")),
     description,
     keywords: t.has("keywords")
       ? (t.raw("keywords") as string[])

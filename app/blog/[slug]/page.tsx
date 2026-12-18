@@ -47,7 +47,7 @@ export async function generateMetadata({
   const path = `/blog/${post.slug}`;
 
   return {
-    title: `${post.title} | TAF Việt`,
+    title: { absolute: `${post.title} | TAF Việt` },
     description: post.excerpt,
     alternates: { canonical: path },
     openGraph: {

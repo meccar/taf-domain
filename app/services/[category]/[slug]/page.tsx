@@ -267,7 +267,7 @@ export async function generateMetadata({
 
   if (!categoryInfo) {
     return {
-      title: "Service details | TAF Việt",
+      title: { absolute: "Service details | TAF Việt" },
     };
   }
 
@@ -275,7 +275,7 @@ export async function generateMetadata({
   const description = categoryInfo[locale === "en" ? "en" : "vi"].summary;
 
   return {
-    title: `${title} | TAF Việt`,
+    title: { absolute: `${title} | TAF Việt` },
     description,
     alternates: {
       canonical: `/services/${category}/${slug}`,
