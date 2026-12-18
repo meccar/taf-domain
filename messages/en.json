@@ -65,17 +65,29 @@
     "keywords": [
       "CÔNG TY TNHH ĐẠI LÝ THUẾ TAF VIỆT",
       "TAF Viet",
-      "accounting services Vietnam",
-      "tax filing Vietnam",
-      "payroll services Vietnam",
-      "financial advisory Vietnam",
-      "tax agent Hanoi"
+      "accounting services",
+      "tax filing services",
+      "payroll services",
+      "tax agent services",
+      "tax consultant services",
+      "financial advisory services",
+      "tax agent Hanoi",
+      "tax consultant Hanoi",
+      "business accounting services Hanoi",
+      "corporate tax filing and finalization",
+      "financial statement audit",
+      "payroll and social insurance services",
+      "corporate financial advisory",
+      "business compliance advisory",
+      "personal income tax finalization"
     ],
     "knowsAbout": [
       "Business accounting",
       "Tax filing",
       "Payroll",
-      "Financial advisory"
+      "Financial advisory",
+      "Financial statement audit",
+      "Vietnam tax law and corporate compliance"
     ],
     "ogImageAlt": "TAF Viet - accounting, tax and financial advisory",
     "priceRange": "From 3,500,000 VND",
@@ -585,9 +597,9 @@
     "badge": "Licensed Corporate Tax & Statutory Audit Practice",
     "legalName": "CÔNG TY TNHH ĐẠI LÝ THUẾ TAF VIỆT",
     "bannerAlt": "TAF Viet accounting and tax advisory team",
-    "titleLineOne": "Institutional Tax Clarity",
-    "titleLineTwo": "for Growing Enterprises",
-    "description": "Independent statutory auditing, corporate tax structuring, and continuous accounting governance designed for FDI subsidiaries and domestic corporations in Vietnam.",
+    "titleLineOne": "TAF Viet Tax Agent",
+    "titleLineTwo": "Accounting, Tax & Audit",
+    "description": "Business accounting, corporate tax filing and finalization, payroll, financial statement audit, and compliance advisory in Hanoi and across Vietnam.",
     "primaryButton": "Schedule Consultation",
     "secondaryButton": "Explore Services",
     "stats": {
@@ -2372,11 +2384,11 @@
     }
   },
   "ServicesOverview": {
-    "metadataTitle": "Services | TAF Viet",
-    "metadataDescription": "Explore TAF Viet's accounting, tax, payroll, advisory and personal support services for businesses and individuals.",
+    "metadataTitle": "Business Accounting, Tax & Audit Services | TAF Viet",
+    "metadataDescription": "Explore TAF Viet's business accounting, corporate tax filing, payroll, financial statement audit, and compliance advisory services in Hanoi, Vietnam.",
     "badge": "TAF Viet services",
-    "title": "Accounting, tax, and advisory solutions for businesses, individuals, and household businesses",
-    "description": "TAF Viet helps businesses, individuals, and household businesses with transparent processes, clear documentation, and practical support tailored to real operating conditions.",
+    "title": "Business Accounting, Tax & Audit Services in Hanoi",
+    "description": "TAF Viet provides business accounting, corporate tax filing, payroll, financial statement audit, and compliance advisory services for businesses in Hanoi and across Vietnam.",
     "explore": "View details",
     "serviceGroups": {
       "business": {

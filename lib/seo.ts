@@ -29,9 +29,9 @@ export async function buildPageMetadata({
 
   const pick = (keys: string[]) => keys.find((k) => t.has(k));
 
-  const title = t(pick(["metaTitle", "title", "heroTitle"])!);
+  const title = t(pick(["metaTitle", "metadataTitle", "title", "heroTitle"])!);
   const description = t(
-    pick(["metaDescription", "description", "heroDescription"])!,
+    pick(["metaDescription", "metadataDescription", "description", "heroDescription"])!,
   );
 
   const ogImage = {
