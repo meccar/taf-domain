@@ -1,5 +1,5 @@
 import { getRequestConfig } from "next-intl/server";
-import { cookies, headers } from "next/headers";
+import { cookies } from "next/headers";
 import { defaultLocale, isValidLocale, type Locale } from "./config";
 
 export default getRequestConfig(async () => {
@@ -10,13 +10,6 @@ export default getRequestConfig(async () => {
 
   if (isValidLocale(cookieLocale)) {
     locale = cookieLocale;
-  } else {
-    const headerList = await headers();
-    const preferred = headerList
-      .get("accept-language")
-      ?.split(",")[0]
-      ?.split("-")[0];
-    if (isValidLocale(preferred)) locale = preferred;
   }
 
   return {
