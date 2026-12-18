@@ -85,6 +85,9 @@ export async function generateMetadata(): Promise<Metadata> {
         ? { "msvalidate.01": process.env.NEXT_PUBLIC_BING_VERIFICATION }
         : undefined,
     },
+    other: {
+      "facebook-domain-verification": "lcg75vtzrg90828hzcv5cm2mt7fywk",
+    },
   };
 }
 
